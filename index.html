@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automotive Dashboard HMI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="dashboard" class="theme-white">
+    <!-- Theme selector (left edge) -->
+    <div id="theme-selector">
+      <div id="theme-buttons">
+        <button class="theme-btn active" data-theme="white">Day</button>
+        <button class="theme-btn" data-theme="sunset">Sunset</button>
+        <button class="theme-btn" data-theme="fade">Dusk</button>
+        <button class="theme-btn" data-theme="black">Night</button>
+      </div>
+    </div>
+
+    <!-- Main panel -->
+    <div id="main-panel">
+      <!-- Left column: media icons + player -->
+      <div id="left-column">
+        <div id="media-icons">
+          <button class="media-btn active" data-media="music" title="Music">
+            <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>
+          </button>
+          <button class="media-btn" data-media="phone" title="Phone">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.72 11.72 0 003.66.58 1 1 0 011 1v3.61a1 1 0 01-1 1A17 17 0 013 4.08a1 1 0 011-1h3.62a1 1 0 011 1 11.72 11.72 0 00.58 3.66 1 1 0 01-.24 1.01l-2.34 2.04z"/></svg>
+          </button>
+          <button class="media-btn" data-media="apps" title="Apps">
+            <svg viewBox="0 0 24 24"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg>
+          </button>
+        </div>
+        <div id="media-panel">
+          <!-- Phone: Incoming call -->
+          <div class="media-view" data-view="phone">
+            <div id="caller-avatar">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            </div>
+            <div id="caller-name">Bff</div>
+            <div id="caller-label">Incoming Call</div>
+            <div id="call-actions">
+              <button id="call-decline" title="Decline">
+                <svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 010-1.36C3.46 8.84 7.46 7 12 7s8.54 1.84 11.71 4.72c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.1-.7-.28-.79-.73-1.68-1.36-2.66-1.85a.993.993 0 01-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z" fill="currentColor"/></svg>
+              </button>
+              <button id="call-accept" title="Accept">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.72 11.72 0 003.66.58 1 1 0 011 1v3.61a1 1 0 01-1 1A17 17 0 013 4.08a1 1 0 011-1h3.62a1 1 0 011 1 11.72 11.72 0 00.58 3.66 1 1 0 01-.24 1.01l-2.34 2.04z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Music: Now playing -->
+          <div class="media-view active" data-view="music">
+            <div id="album-art">
+              <img src="rainystudycafe.png" alt="Album art" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
+            </div>
+            <div id="song-title">Rainy Study Café</div>
+            <div id="song-artist">Focus FM</div>
+            <div id="music-controls">
+              <button class="music-btn" id="prev-btn" title="Previous">
+                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" fill="currentColor"/></svg>
+              </button>
+              <button class="music-btn play-btn" id="play-btn" title="Play/Pause">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </button>
+              <button class="music-btn" id="next-btn" title="Next">
+                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Apps: Grid launcher -->
+          <div class="media-view" data-view="apps">
+            <div id="app-grid">
+              <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z" fill="currentColor"/></svg><span>Nav</span></div>
+              <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79zM4 10.5H1v2h3zm9-9.95h-2V3.5h2zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79zM20 10.5v2h3v-2zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41z" fill="currentColor"/></svg><span>Weather</span></div>
+              <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1115.6 12 3.61 3.61 0 0112 15.6z" fill="currentColor"/></svg><span>Settings</span></div>
+              <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm0 16H5V8h14v11z" fill="currentColor"/></svg><span>Calendar</span></div>
+              <div class="app-icon"><svg viewBox="1 1 22 22" fill="currentColor"><circle cx="12" cy="12" r="2"/><path d="M8.46 8.46A4.98 4.98 0 007 12c0 1.38.56 2.63 1.46 3.54l1.42-1.42A2.98 2.98 0 019 12c0-.83.34-1.58.88-2.12L8.46 8.46z"/><path d="M15.54 8.46l-1.42 1.42c.54.54.88 1.29.88 2.12s-.34 1.58-.88 2.12l1.42 1.42A4.98 4.98 0 0017 12c0-1.38-.56-2.63-1.46-3.54z"/><path d="M5.64 5.64A8.95 8.95 0 003 12c0 2.49 1.01 4.74 2.64 6.36l1.41-1.41A6.96 6.96 0 015 12c0-1.93.78-3.68 2.05-4.95L5.64 5.64z"/><path d="M18.36 5.64l-1.41 1.41A6.96 6.96 0 0119 12c0 1.93-.78 3.68-2.05 4.95l1.41 1.41A8.95 8.95 0 0021 12c0-2.49-1.01-4.74-2.64-6.36z"/></svg><span>Radio</span></div>
+              <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z" fill="currentColor"/></svg><span>Music</span></div>
+              <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.72 11.72 0 003.66.58 1 1 0 011 1v3.61a1 1 0 01-1 1A17 17 0 013 4.08a1 1 0 011-1h3.62a1 1 0 011 1 11.72 11.72 0 00.58 3.66 1 1 0 01-.24 1.01l-2.34 2.04z" fill="currentColor"/></svg><span>Phone</span></div>
+              <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z" fill="currentColor"/></svg><span>Messages</span></div>
+              <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0020.01 4H5.21l-.94-2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" fill="currentColor"/></svg><span>Shop</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center column: gear selector + road scene -->
+      <div id="center-column">
+        <div id="top-center-row">
+          <div id="top-center">
+            <svg class="gear-arrow" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div id="gear-display">
+              <span class="gear gear-left" id="gear-left">R</span>
+              <span class="gear active gear-center" id="gear-center">P</span>
+              <span class="gear gear-right" id="gear-right">D</span>
+            </div>
+            <svg class="gear-arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div id="road-scene">
+          <canvas id="road-canvas"></canvas>
+
+          <!-- Nav and gear overlays — centered within road scene -->
+          <div id="nav-section">
+            <div id="nav-direction">
+              <div id="turn-arrow">
+                <svg class="arrow-glow" viewBox="0 0 80 80">
+                  <path d="M22 66 L22 30 L22 24 L52 24 L52 14 L72 30 L52 46 L52 36 L34 36 L34 66 Z" fill="currentColor"/>
+                </svg>
+                <svg class="arrow-core" viewBox="0 0 80 80">
+                  <path d="M22 66 L22 30 L22 24 L52 24 L52 14 L72 30 L52 46 L52 36 L34 36 L34 66 Z" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+            <div id="nav-text">
+              <div id="nav-instruction">Turn Right</div>
+              <div id="nav-distance">in 1 mile</div>
+            </div>
+          </div>
+
+          <div id="gear-indicator">
+            <span id="current-gear">P</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: battery + speedometer -->
+      <div id="right-column">
+        <div id="top-right">
+          <div id="bolt-wrapper"><svg id="bolt-icon" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 10 10-12h-9l1-10z"/></svg></div>
+          <span id="range-value">245</span>
+          <div id="miles-wrapper"><span id="range-unit">miles</span></div>
+        </div>
+        <div id="speedo-wrapper">
+          <div id="speedometer">
+            <canvas id="speedo-canvas"></canvas>
+            <div id="speedo-value">
+              <span id="speed-number">0</span>
+              <span id="speed-unit">mph</span>
+            </div>
+          </div>
+          <div id="pedals">
+            <button id="brake-btn" title="Brake">
+              <svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="3" fill="#ff3b3b"/></svg>
+              <span>BRK</span>
+            </button>
+            <button id="gas-btn" title="Gas">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 20,20 4,20" fill="#4cdf6b"/></svg>
+              <span>GAS</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tour overlay -->
+    <div id="tour-overlay">
+      <div id="tour-backdrop"></div>
+      <div id="tour-popup" class="arrow-top">
+        <div id="tour-title"></div>
+        <div id="tour-desc"></div>
+        <div id="tour-footer">
+          <span id="tour-step-count"></span>
+          <div id="tour-actions">
+            <button class="tour-btn" id="tour-skip">Skip</button>
+            <button class="tour-btn" id="tour-next">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="help-tooltip">
+      <button id="help-btn" title="Controls">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      </button>
+      <div id="help-dropdown">
+        <button id="help-tour-btn" onclick="showTourIntro()">Take the Tour</button>
+        <div class="help-section">Keyboard</div>
+        <div class="help-row"><kbd>Space</kbd> Cycle theme</div>
+        <div class="help-row"><kbd>Arrow Left</kbd> / <kbd>Arrow Right</kbd> Shift gear</div>
+        <div class="help-row"><kbd>Arrow Up</kbd> Accelerate</div>
+        <div class="help-row"><kbd>Arrow Down</kbd> Brake</div>
+        <div class="help-section">Buttons</div>
+        <div class="help-row">GAS / BRK &mdash; Hold to drive or brake</div>
+        <div class="help-row">Gear arrows &mdash; Shift gear</div>
+        <div class="help-row">Play / Prev / Next &mdash; Music controls</div>
+        <div class="help-row">Day / Sunset / Dusk / Night &mdash; Switch theme</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
