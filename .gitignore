@@ -1,3 +1,19 @@
 .DS_Store
-hmidemo.mov
-hmidemo7.mov
+*.mov
+*.mp4
+*.eps
+*_16x9.png
+
+# Unused images
+dusk.png
+dusk2.png
+sunnyroad1.png
+sunnyroad2.png
+sunset1.png
+Twilight drive through fading hills.png
+rivedrawingdash.jpeg
+riveexamplewhite.JPG
+vecteezy_*/
+
+# Unused music
+solitudesuitsme-fierce-love-reggae-summertime-instrumental-beat-356727.mp3
